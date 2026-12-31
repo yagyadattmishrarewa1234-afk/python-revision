@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>मेरा Python रिवीज़न</title>
+<meta name="claude:search" content="A read-only Python code reader for phones. Add folders and .py files, then browse them by topic and revise with syntax highlighting and line numbers. Frosted glass cards over soft colour, with smooth transitions.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#2457c5">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f9fc;--card:#fff;--ink:#17233d;--mute:#5d6b85;--line:#d9e0ec;--blue:#2457c5;--hi:#ffe27a;--k:#8a2bb5;--s:#1c7a45;--c:#7b8499;--n:#b4550c;--f:#2457c5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111a2e;--card:#18233b;--ink:#e6ecf8;--mute:#9aa8c4;--line:#2c3a59;--blue:#8db1ff;--hi:#6b5a12;--k:#d49bf0;--s:#86d6a3;--c:#8793ad;--n:#f3ad72;--f:#8db1ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111a2e;--card:#18233b;--ink:#e6ecf8;--mute:#9aa8c4;--line:#2c3a59;--blue:#8db1ff;--hi:#6b5a12;--k:#d49bf0;--s:#86d6a3;--c:#8793ad;--n:#f3ad72;--f:#8db1ff}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:1.6rem;margin:0}h1 span{background:linear-gradient(transparent 60%,var(--hi) 60%)}
+p{color:var(--mute);margin:6px 0}
+button,input,textarea,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button,.btn{cursor:pointer;min-height:42px}
+input,textarea{width:100%;margin:4px 0}
+textarea{font:13px 'JetBrains Mono',monospace;height:140px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+details{border-bottom:1px solid var(--line)}
+summary{padding:12px 0;font-weight:700;cursor:pointer}
+.file{display:flex;gap:6px;margin:0 0 6px 16px}
+.file a{flex:1;min-width:0;padding:9px 12px;background:var(--card);border-radius:8px;color:var(--ink);text-decoration:none;font:14px 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.del{border:0;background:none;color:var(--mute)}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);padding:8px 12px;z-index:5}
+header b{display:block;overflow-wrap:anywhere}
+#code{font:var(--size,13px)/1.7 'JetBrains Mono',monospace;counter-reset:l;padding:8px 0;overflow-x:auto}
+#code div{counter-increment:l;white-space:pre;display:flex;min-width:max-content}
+#code div:before{content:counter(l);width:3.2em;flex:none;text-align:right;padding-right:10px;color:var(--c);user-select:none}
+#code.wrap div{white-space:pre-wrap;min-width:0;overflow-wrap:anywhere}
+#code div span.t{min-width:0;flex:1;padding-right:12px}
+.k{color:var(--k)}.s{color:var(--s)}.c{color:var(--c);font-style:italic}.n{color:var(--n)}.f{color:var(--f)}
+[hidden]{display:none!important}
+:root{--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.85);--shade:0 8px 28px rgba(36,87,197,.14);--a:rgba(87,143,255,.45);--b:rgba(255,205,70,.45);--d:rgba(185,120,255,.32);--ease:cubic-bezier(.22,1,.36,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--glass:rgba(32,45,76,.52);--edge:rgba(255,255,255,.13);--shade:0 8px 28px rgba(0,0,0,.35);--a:rgba(60,110,240,.42);--b:rgba(210,160,30,.22);--d:rgba(150,80,220,.32)}}
+:root[data-theme=dark]{--glass:rgba(32,45,76,.52);--edge:rgba(255,255,255,.13);--shade:0 8px 28px rgba(0,0,0,.35);--a:rgba(60,110,240,.42);--b:rgba(210,160,30,.22);--d:rgba(150,80,220,.32)}
+body{min-height:100vh}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 5% 8%,var(--a),transparent 45%),radial-gradient(circle at 100% 35%,var(--d),transparent 45%),radial-gradient(circle at 20% 95%,var(--b),transparent 45%)}
+body:before,header,nav,details,#search,#code,button,.btn,input,textarea{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-color:var(--edge)}
+h1{font-size:1.9rem;margin-top:8px}
+#search{border-radius:16px;padding:12px 16px;box-shadow:var(--shade);margin:12px 0}
+details{border:1px solid var(--edge);border-radius:18px;box-shadow:var(--shade);padding:0 12px;margin:0 0 12px}
+summary{padding:14px 2px}
+.file{margin:0 0 8px}
+.file a{background:var(--glass);border:1px solid var(--edge);border-radius:12px;padding:11px 14px;transition:transform .25s var(--ease)}
+button,.btn{border-radius:12px;transition:transform .25s var(--ease),opacity .2s}
+button:active,.btn:active,.file a:active{transform:scale(.95)}
+button:disabled{opacity:.35}
+.del{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+#save,#wrap[aria-pressed=true]{background:var(--blue);color:var(--bg);font-weight:600}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header{border-radius:0 0 20px 20px;box-shadow:var(--shade);padding:10px 12px 4px}
+#code{margin:12px 8px 96px;border:1px solid var(--edge);border-radius:18px;box-shadow:var(--shade)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);margin-bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;padding:8px;border:1px solid var(--edge);border-radius:22px;box-shadow:var(--shade);z-index:6}
+nav button{min-width:118px}
+#home{animation:rise .4s var(--ease)}
+#code{animation:rise .45s var(--ease)}
+header{animation:fade .3s}
+details.anim[open] .file,details.anim[open]>label,details.anim[open]>.row{animation:rise .35s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+<h1><span>Python Quick Revision</span></h1>
+<p id="status">Loading…</p>
+<input id="search" type="search" placeholder="Search files or code" aria-label="Search">
+<div id="tree"></div>
+<div class="row"><button id="sync">Sync now</button></div>
+<p>Add files on your computer by uploading them to your GitHub repository.</p>
+<p id="msg" role="status"></p>
+</main>
+<div id="reader" hidden>
+<header>
+<b id="title"></b>
+<div class="row">
+<button id="back">‹ Back</button>
+<button id="minus" aria-label="Smaller text">A−</button><button id="plus" aria-label="Larger text">A+</button><button id="wrap">Wrap lines</button>
+</div>
+</header>
+<div id="code"></div>
+<nav aria-label="Switch file"><button id="prev">‹ Previous</button><button id="next">Next ›</button></nav>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let files=[],col=null,size=13,ready=false;
+const KEY='pyrepo';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sorted=()=>[...files].sort((a,b)=>(a.folder+'/'+a.name).localeCompare(b.folder+'/'+b.name,undefined,{numeric:true}));
+
+function highlight(src){
+  const re=/(#[^\n]*)|([rbfuRBFU]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|\b(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)(?=\()/g;
+  const paint=(t,c)=>t.split('\n').map(x=>x&&c?`<span class="${c}">${esc(x)}</span>`:esc(x)).join('\n');
+  let out='',last=0,m;
+  while((m=re.exec(src))){
+    out+=paint(src.slice(last,m.index))+paint(m[0],m[1]?'c':m[2]?'s':m[3]?'k':m[4]?'n':'f');
+    last=re.lastIndex;
+  }
+  return (out+paint(src.slice(last))).split('\n').map(l=>`<div><span class="t">${l||' '}</span></div>`).join('');
+}
+
+function renderTree(){
+  const q=$('search').value.toLowerCase();
+  const open=new Set([...document.querySelectorAll('#tree details[open]')].map(d=>d.dataset.f));
+  const groups={};
+  sorted().filter(f=>(f.folder+f.name+f.code).toLowerCase().includes(q)).forEach(f=>(groups[f.folder]??=[]).push(f));
+  $('tree').innerHTML=Object.entries(groups).map(([g,list])=>`<details data-f="${esc(g)}" ${q||open.has(g)?'open':''}><summary>📁 ${esc(g)} (${list.length})</summary>${list.map(f=>`<div class="file"><a href="#${f.id}">${esc(f.name)}</a></div>`).join('')}</details>`).join('')
+    ||(ready?`<p>${q?'No matches found.':'No files yet. Upload .py files to your repository, then tap Sync now.'}</p>`:'');
+}
+
+function route(){
+  const list=sorted(),i=list.findIndex(f=>'#'+f.id===location.hash),f=list[i];
+  $('home').hidden=!!f;$('reader').hidden=!f;
+  if(!f)return;
+  $('title').textContent=f.folder+' / '+f.name;
+  $('code').style.animation='none';void $('code').offsetWidth;$('code').style.animation='';
+  $('code').innerHTML=highlight(f.code);
+  $('prev').disabled=!i;$('next').disabled=i===list.length-1;
+  $('prev').onclick=()=>location.replace('#'+list[i-1].id);
+  $('next').onclick=()=>location.replace('#'+list[i+1].id);
+}
+
+$('search').oninput=renderTree;
+$('back').onclick=()=>{location.hash=''};
+$('plus').onclick=()=>$('code').style.setProperty('--size',(size=Math.min(22,size+1))+'px');
+$('minus').onclick=()=>$('code').style.setProperty('--size',(size=Math.max(10,size-1))+'px');
+$('wrap').onclick=()=>$('wrap').setAttribute('aria-pressed',$('code').classList.toggle('wrap'));
+document.addEventListener('click',e=>{const s=e.target.closest('summary');if(s)s.parentElement.classList.add('anim')});
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+const host=location.hostname,owner=host.endsWith('.github.io')?host.split('.')[0]:'';
+const seg=location.pathname.split('/')[1],repo=seg&&!seg.includes('.')?seg:host;
+const say=t=>$('status').textContent=t;
+const hid=p=>{let x=5381;for(const c of p)x=(x*33+c.codePointAt(0))>>>0;return 'f'+x.toString(36)};
+const get=async(u,o)=>{const r=await fetch(u,{cache:'no-store',...o});if(!r.ok)throw r.status;return r};
+let busy=false;
+async function sync(){
+  if(!owner)return say('Upload this app to GitHub Pages to start.');
+  if(busy)return;busy=true;say('Syncing…');
+  try{
+    const api=`https://api.github.com/repos/${owner}/${repo}`;
+    const sha=await(await get(api+'/commits/HEAD',{headers:{Accept:'application/vnd.github.sha'}})).text();
+    const {tree}=await(await get(`${api}/git/trees/${sha}?recursive=1`)).json();
+    const next=[];
+    for(const t of tree){
+      const p=t.path;
+      if(t.type!=='blob'||t.size>200000||!/\.(py|ipynb|txt|md)$/i.test(p)||/(^|\/)(\.|venv\/|__pycache__\/|site-packages\/)|^readme\.md$/i.test(p))continue;
+      const old=files.find(f=>f.path===p&&f.sha===t.sha);
+      if(old){next.push(old);continue}
+      let code=await(await get(`https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${p.split('/').map(encodeURIComponent).join('/')}`)).text();
+      if(/\.ipynb$/i.test(p))try{code=JSON.parse(code).cells.map(c=>{const s=[].concat(c.source).join('');return c.cell_type==='code'?s:s.replace(/^/gm,'# ')}).join('\n\n')}catch(e){}
+      const cut=p.lastIndexOf('/');
+      next.push({id:hid(p),path:p,sha:t.sha,folder:cut<0?'Other files':p.slice(0,cut),name:p.slice(cut+1),code:code.replace(/\r/g,'')});
+    }
+    files=next;renderTree();route();
+    try{localStorage.setItem(KEY,JSON.stringify(files));say('Synced. Saved for offline reading.')}catch(e){say('Synced, but too large to save offline.')}
+  }catch(e){say(files.length?'Could not sync. Showing saved files.':'Could not sync. Check your internet and try again.')}
+  busy=false;
+}
+try{files=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+ready=true;renderTree();route();sync();
+$('sync').onclick=sync;
+addEventListener('online',sync);
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
